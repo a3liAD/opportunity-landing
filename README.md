@@ -2,6 +2,11 @@
 
 This is the first page people see before they open the [Opportunity Portal](https://portal.bystarklabs.com): thousands of job posts fly around in a storm, go through a gate, and come out clean, with the few that fit you on top.
 
+**It is live: https://bystarklabs.com**
+
+- A short **intro** plays while the page loads: the logo, then a small storm of job cards that opens into the first screen.
+- **Discover** on the first screen plays the whole page by itself, in 52 seconds. The glass button pauses it, and so do the mouse wheel, a finger, the space bar and the arrow keys.
+
 It is a website of its own. It only links to the portal and never calls it, so a problem here can't touch the portal, and the other way round.
 
 ## Change it and put it online
@@ -29,13 +34,16 @@ To see it on your computer, open `docs/index.html` with a double click.
 | `tools/` | Checks, and the scripts that measure the background or make the still pictures |
 | `docs/` | The finished website. Never edit it by hand: `npm run build` makes it again |
 
-`address.txt` holds the website's own address, once it has one.
+`address.txt` holds the website's own address, `bystarklabs.com`. The build writes it into `docs/CNAME`, where GitHub Pages looks for it. The domain is at Namecheap: four `A` records for `@` to GitHub's servers, and a `CNAME` for `www`.
 
 ## Good to know
 
 - The numbers on the page (posts, sources, tests) are plain text from 22 December 2026. They don't change by themselves: edit `src/storm/index.html` and `src/storm/main.js`.
 - The job titles on the cards are real ones from public posts. Lana is a made-up person on a test copy of the portal.
-- People who asked their device for less motion get a calm page with still pictures.
+- People who asked their device for less motion get a calm page with still pictures, and no intro.
+- Chrome and Edge bend the picture behind the glass buttons. Other browsers show plain frosted glass.
+- After changing colours or moving words, measure again what is behind the logo and the glass button: `node tools/tones.mjs` and `node tools/looks.mjs`, then build.
+- Checked at laptop and phone size in Chrome on a laptop, not yet on a real phone.
 - Search engines are asked to stay away for now (`robots.txt`, written by `build.mjs`).
 
 ## Made with
